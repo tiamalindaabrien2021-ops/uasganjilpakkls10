@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UAS Ganjil – Pendidikan Anti Korupsi Kelas X</title>
+<style>
+:root{--bg:#f3f0ff;--card:#fff;--tx:#1f1b3a;--mu:#6b668a;--pr:#6d4aff;--pr2:#14b8a6;--ok:#16a34a;--dbt:#f59e0b;--no:#cbd5e1;--bad:#dc2626;--bd:#e4defa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14112b;--card:#1f1b3d;--tx:#ece9ff;--mu:#a5a0c8;--pr:#8f73ff;--no:#3b3763;--bd:#352f66;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.hero{background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;border-radius:20px;padding:22px;margin-bottom:16px}
+.hero h1{margin:0 0 4px;font-size:1.3rem}.hero p{margin:0;opacity:.9;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-bottom:14px}
+label{display:block;font-size:.85rem;color:var(--mu);margin:10px 0 4px}
+input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:1rem}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 16px;font-weight:600}
+.pri{background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;width:100%;margin-top:16px}
+.sec{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
+.dbt{background:var(--dbt);color:#fff}.dbt.on{outline:3px solid #fde68a}
+.tok{font-family:monospace;font-size:1.2rem;letter-spacing:3px;background:var(--bg);padding:6px 10px;border-radius:8px;border:1px dashed var(--pr)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.timer{background:var(--bad);color:#fff;padding:7px 14px;border-radius:99px;font-weight:700;font-variant-numeric:tabular-nums}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--bg);border:2px solid var(--bd);color:var(--tx);margin-top:8px;font-weight:500}
+.opt b{background:var(--no);border-radius:8px;min-width:28px;text-align:center;padding:2px 0}
+.opt.sel{border-color:var(--pr);background:color-mix(in srgb,var(--pr) 14%,var(--bg))}.opt.sel b{background:var(--pr);color:#fff}
+.nav{display:flex;gap:8px;margin-top:16px}.nav button{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:8px}
+.grid button{padding:9px 0;background:var(--no);color:var(--tx)}
+.grid .a{background:var(--ok);color:#fff}.grid .d{background:var(--dbt);color:#fff}.grid .c{outline:3px solid var(--pr)}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--mu);margin-top:10px}.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:4px;vertical-align:-1px}
+.ov{position:fixed;inset:0;background:rgba(10,8,30,.85);display:none;align-items:center;justify-content:center;z-index:9;padding:20px}
+.ov div{background:var(--card);border-radius:18px;padding:24px;max-width:420px;text-align:center}
+.score{font-size:3.2rem;font-weight:800;background:linear-gradient(135deg,var(--pr),var(--pr2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rv{border-left:5px solid var(--bad)}.rv.ok{border-left-color:var(--ok)}
+.pb{background:var(--bg);border-radius:10px;padding:10px;margin-top:8px;font-size:.9rem}
+.hide{display:none}
+</style></head><body><div class="wrap">
+<div class="hero"><h1>Ujian Akhir Semester Ganjil</h1><p>Pendidikan Anti Korupsi · Kelas X · Jujur, Disiplin, Tanggung Jawab</p></div>
+
+<div id="s1" class="card">
+<label>Nama Siswa</label><input id="nm" autocomplete="off">
+<label>Kelas</label><input id="kl" placeholder="contoh: X-1">
+<label>Nomor Peserta Didik</label><input id="np" inputmode="numeric">
+<label>Asal Sekolah</label><input id="sk">
+<label>Token Ujian</label><input id="tk" placeholder="Masukkan token dari pengawas" autocomplete="off">
+<div class="card" style="margin:14px 0 0">
+<small style="color:var(--mu)">Panel pengawas · token aktif:</small>
+<div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap"><span class="tok" id="tkv"></span><button class="sec" id="gen">Buat token baru</button></div></div>
+<p id="er" style="color:var(--bad);margin:10px 0 0"></p>
+<p style="font-size:.85rem;color:var(--mu)">Aturan: waktu 30 menit. Dilarang pindah tab atau membuka jendela lain. Peringatan hanya satu kali; pelanggaran kedua mengakhiri ujian otomatis.</p>
+<button class="pri" id="go">Mulai Ujian</button></div>
+
+<div id="s2" class="hide">
+<div class="card top"><div><b id="who"></b><br><small id="prog" style="color:var(--mu)"></small></div><div class="timer" id="tm">30:00</div></div>
+<div class="card"><div id="qn" style="color:var(--mu);font-size:.85rem"></div><p id="qt" style="font-size:1.1rem;font-weight:600;margin:6px 0 10px"></p><div id="ops"></div>
+<div class="nav"><button class="sec" id="pv">« Sebelumnya</button><button class="dbt" id="db">Ragu-ragu</button><button class="sec" id="nx">Selanjutnya »</button></div></div>
+<div class="card"><div class="grid" id="gr"></div>
+<div class="leg"><span><i style="background:var(--ok)"></i>Dijawab</span><span><i style="background:var(--dbt)"></i>Ragu-ragu</span><span><i style="background:var(--no)"></i>Belum dijawab</span></div>
+<button class="pri" id="fin">Selesai &amp; Kumpulkan</button></div></div>
+
+<div id="s3" class="hide"><div class="card" style="text-align:center"><div style="color:var(--mu)">Nilai Akhir</div><div class="score" id="sc"></div>
+<div id="info"></div></div><div id="rev"></div></div>
+</div>
+<div class="ov" id="ov"><div><h2 style="color:var(--bad);margin-top:0">⚠ Peringatan Kecurangan</h2><p>Kamu terdeteksi meninggalkan halaman ujian. Ini peringatan satu-satunya. Pelanggaran berikutnya akan mengakhiri ujian otomatis.</p><button class="pri" id="okw">Saya mengerti</button></div></div>
+<script>
+const Q=[
+["Jujur dapat diartikan sebagai sikap...",["Mengatakan hal yang menyenangkan orang lain saja","Menyembunyikan kesalahan agar tidak dihukum","Selaras antara perkataan, perbuatan, dan fakta yang sebenarnya","Mengikuti pendapat mayoritas","Berkata benar hanya ketika diawasi"],2,"Jujur berarti perkataan dan perbuatan sesuai dengan fakta, baik diawasi maupun tidak."],
+["Rina menemukan dompet berisi uang di kelas. Sikap jujur yang tepat adalah...",["Menyerahkan kepada guru atau mengembalikan ke pemiliknya","Mengambil uangnya lalu membuang dompetnya","Menyimpannya sampai ada yang mencari","Membagi uangnya dengan teman","Membiarkannya di tempat semula"],0,"Barang bukan milik kita harus dikembalikan kepada pemiliknya atau diserahkan ke pihak berwenang."],
+["Saat ulangan, teman di sebelahmu menawarkan jawaban. Sikapmu adalah...",["Menerima karena sudah ditawari","Menerima asal tidak ketahuan","Menukar jawaban dengan temanmu","Melirik sedikit saja","Menolak dan mengerjakan sendiri sesuai kemampuan"],4,"Menolak contekan melatih kejujuran dan integritas, dasar dari sikap anti korupsi."],
+["Sebagai bendahara kelas, Doni harus...",["Mencatat pemasukan dan pengeluaran kas secara terbuka","Memakai kas untuk kebutuhan pribadi lalu menggantinya","Mencatat pengeluaran hanya jika ditanya","Merahasiakan jumlah kas","Menyerahkan pengelolaan kas kepada siapa saja"],0,"Transparansi pencatatan menjaga amanah dan mencegah penyalahgunaan dana."],
+["Dina menerima uang kembalian lebih dari kasir. Sikap yang tepat adalah...",["Diam karena itu kesalahan kasir","Segera pergi sebelum disadari","Menganggapnya rezeki","Menggunakannya untuk jajan","Mengembalikan kelebihannya kepada kasir"],4,"Uang yang bukan hak kita harus dikembalikan."],
+["Siswa membeli perlengkapan kelas Rp50.000 tetapi meminta iuran Rp70.000 dan menyimpan selisihnya. Tindakan ini...",["Wajar sebagai upah lelah","Tidak jujur dan termasuk korupsi kecil","Kebijaksanaan pengelola dana","Bentuk penghematan","Boleh jika jumlahnya kecil"],1,"Mengambil selisih secara diam-diam adalah penyalahgunaan amanah, yaitu korupsi dalam skala kecil."],
+["Menyontek saat ujian merupakan perilaku yang...",["Boleh jika soalnya sulit","Dibenarkan jika bersama-sama","Tidak berbahaya selama tidak ketahuan","Tidak jujur dan melatih mental curang yang dapat berkembang menjadi korupsi","Menunjukkan kerja sama yang baik"],3,"Kebiasaan curang kecil dapat tumbuh menjadi kebiasaan curang yang lebih besar."],
+["Memalsukan tanda tangan orang tua pada surat pernyataan sekolah merupakan perbuatan...",["Tidak jujur dan dapat melanggar tata tertib maupun hukum","Wajar jika orang tua sibuk","Boleh jika nilai tidak ingin diketahui","Bentuk kemandirian","Bentuk kreativitas"],0,"Pemalsuan tanda tangan adalah tindakan tidak jujur dan dapat berakibat hukum."],
+["Seorang siswa memberi hadiah kepada guru agar nilainya dinaikkan. Sikap guru yang sesuai nilai anti korupsi...",["Menerima asal tidak diketahui","Menerima lalu menaikkan nilai sedikit","Menerima dengan syarat dirahasiakan","Menolak hadiah dan menilai secara objektif","Membagi hadiah dengan guru lain"],3,"Hadiah untuk memengaruhi keputusan adalah gratifikasi dan harus ditolak."],
+["Disiplin adalah...",["Ketaatan pada aturan yang timbul dari kesadaran diri","Kepatuhan hanya karena takut hukuman","Memaksa orang lain mengikuti aturan","Kebebasan melakukan apa saja","Kebiasaan menunda pekerjaan"],0,"Disiplin sejati lahir dari kesadaran, bukan paksaan."],
+["Hubungan disiplin dengan pencegahan korupsi adalah...",["Tidak ada kaitannya","Hanya diperlukan petugas keamanan","Membuat seseorang bebas dari aturan","Hanya diterapkan di sekolah","Orang disiplin menaati aturan dan tidak menyalahgunakan waktu maupun wewenang"],4,"Disiplin menjaga seseorang tetap menaati aturan dan tidak menyalahgunakan wewenang."],
+["Contoh korupsi waktu adalah...",["Datang bekerja tepat waktu","Memakai jam kerja atau jam belajar untuk kepentingan pribadi","Menyelesaikan pekerjaan sebelum tenggat","Memanfaatkan waktu istirahat sebaik mungkin","Membuat jadwal harian"],1,"Korupsi waktu terjadi ketika waktu yang menjadi amanah dipakai untuk urusan pribadi."],
+["Tata tertib melarang membawa ponsel saat pelajaran. Siswa yang disiplin akan...",["Membawa dan menyembunyikannya","Memakainya saat guru keluar","Memakainya jika tidak ada yang melihat","Menukar ponsel dengan teman","Menaati aturan meskipun tidak diawasi"],4,"Disiplin berarti taat aturan, ada atau tidak ada pengawas."],
+["Siswa yang membolos telah...",["Melaksanakan haknya","Menunjukkan kemandirian","Melakukan hal wajar","Berani mengambil keputusan","Melanggar disiplin dan menyalahgunakan kepercayaan orang tua serta sekolah"],4,"Membolos melanggar tata tertib dan mengkhianati kepercayaan."],
+["Tanggung jawab adalah...",["Menyalahkan orang lain atas kesalahan sendiri","Menghindar dari tugas berat","Menunggu perintah untuk bertindak","Kesiapan menanggung akibat dari sikap dan perbuatan sendiri","Hak memilih tugas yang disukai"],3,"Tanggung jawab berarti siap menanggung akibat perbuatan sendiri."],
+["Andi tidak sengaja memecahkan kaca jendela kelas. Sikap bertanggung jawab yang tepat adalah...",["Diam dan berharap tidak ada yang tahu","Mengaku dan bersedia mengganti atau memperbaikinya","Menuduh teman lain","Pindah tempat duduk","Pura-pura tidak tahu"],1,"Mengakui kesalahan dan memperbaikinya adalah wujud tanggung jawab."],
+["Bendahara kelas menyadari uang kas hilang. Sikap yang bertanggung jawab adalah...",["Menyembunyikan dan menggantinya diam-diam","Menuduh teman tanpa bukti","Melaporkan secara terbuka dan mencari solusi bersama","Berhenti jadi bendahara tanpa memberi tahu","Menunggu ada yang bertanya"],2,"Keterbukaan dan mencari solusi bersama menunjukkan tanggung jawab dan kejujuran."],
+["Ketua OSIS mengelola dana kegiatan. Sikap bertanggung jawab yang harus dilakukan adalah...",["Memakai dana sesuai keinginan pribadi","Menunda laporan hingga akhir tahun","Merahasiakan penggunaan dana","Menyerahkan dana kepada teman dekat","Menggunakan dana sesuai rencana dan membuat laporan pertanggungjawaban"],4,"Dana harus dipakai sesuai tujuan dan dipertanggungjawabkan lewat laporan."],
+["Seorang siswa mengumpulkan dana sumbangan untuk teman yang sakit. Sikap sesuai nilai anti korupsi adalah...",["Memakai sebagian untuk keperluan pribadi dengan niat mengganti","Menyerahkan sebagian dana saja","Menyalurkan seluruh dana sesuai tujuan dan melaporkannya terbuka","Menyimpan dana tanpa batas waktu","Memakai dana untuk makan bersama"],2,"Amanah dana harus disalurkan utuh sesuai tujuan dan dilaporkan secara transparan."]
+];
+const L="ABCDE",D=1800,$=id=>document.getElementById(id);
+let U,ord,ans,dbt,cur,left,tmr,warned,done=false,tok;
+function gen(){tok=Array.from({length:6},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)]).join("");$("tkv").textContent=tok}
+gen();$("gen").onclick=gen;
+$("go").onclick=()=>{const v=i=>$(i).value.trim();
+ if(!v("nm")||!v("kl")||!v("np")||!v("sk")){$("er").textContent="Lengkapi semua data peserta.";return}
+ if(v("tk").toUpperCase()!==tok){$("er").textContent="Token tidak valid.";return}
+ U={nm:v("nm"),kl:v("kl"),np:v("np"),sk:v("sk")};
+ ord=Q.map((_,i)=>i).sort(()=>Math.random()-.5);ans={};dbt={};cur=0;left=D;warned=false;
+ $("s1").classList.add("hide");$("s2").classList.remove("hide");$("who").textContent=U.nm+" · "+U.kl;
+ try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}catch(e){}
+ tmr=setInterval(()=>{left--;tick();if(left<=0)finish()},1000);tick();render()};
+function tick(){const m=Math.floor(left/60),s=left%60;$("tm").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function render(){const q=Q[ord[cur]];
+ $("qn").textContent="Soal "+(cur+1)+" dari "+ord.length;$("qt").textContent=q[0];
+ $("ops").innerHTML="";q[1].forEach((t,i)=>{const b=document.createElement("button");b.className="opt"+(ans[cur]===i?" sel":"");b.innerHTML="<b>"+L[i]+"</b><span></span>";b.lastChild.textContent=t;b.onclick=()=>{ans[cur]=i;render()};$("ops").appendChild(b)});
+ $("db").classList.toggle("on",!!dbt[cur]);$("pv").disabled=cur==0;$("nx").disabled=cur==ord.length-1;
+ $("prog").textContent="Terjawab "+Object.keys(ans).length+"/"+ord.length;
+ $("gr").innerHTML="";ord.forEach((_,i)=>{const b=document.createElement("button");b.textContent=i+1;b.className=(dbt[i]?"d":ans[i]!==undefined?"a":"")+(i==cur?" c":"");b.onclick=()=>{cur=i;render()};$("gr").appendChild(b)})}
+$("pv").onclick=()=>{cur--;render()};$("nx").onclick=()=>{cur++;render()};
+$("db").onclick=()=>{dbt[cur]=!dbt[cur];render()};
+$("fin").onclick=()=>{const k=ord.length-Object.keys(ans).length,h=Object.values(dbt).filter(Boolean).length;
+ if(confirm("Kumpulkan sekarang?"+(k?"\n"+k+" soal belum dijawab.":"")+(h?"\n"+h+" soal masih ragu-ragu.":"")))finish()};
+function finish(){if(done)return;done=true;clearInterval(tmr);try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}
+ $("ov").style.display="none";$("s2").classList.add("hide");$("s3").classList.remove("hide");
+ let ok=0;ord.forEach((qi,i)=>{if(ans[i]===Q[qi][2])ok++});
+ $("sc").textContent=Math.round(ok/ord.length*100);
+ $("info").innerHTML="";const p=document.createElement("p");p.textContent=U.nm+" · Kelas "+U.kl+" · No. Peserta "+U.np+" · "+U.sk+" · Benar "+ok+" dari "+ord.length;$("info").appendChild(p);
+ $("rev").innerHTML="";ord.forEach((qi,i)=>{const q=Q[qi],a=ans[i],r=a===q[2],c=document.createElement("div");c.className="card rv"+(r?" ok":"");
+  const h=document.createElement("b");h.textContent=(i+1)+". "+q[0];c.appendChild(h);
+  const y=document.createElement("div");y.className="pb";y.textContent="Jawabanmu: "+(a===undefined?"(kosong)":L[a]+". "+q[1][a])+" "+(r?"✓ Benar":"✗ Salah");c.appendChild(y);
+  const k=document.createElement("div");k.className="pb";k.textContent="Kunci: "+L[q[2]]+". "+q[1][q[2]];c.appendChild(k);
+  const e=document.createElement("div");e.className="pb";e.textContent="Pembahasan: "+q[3];c.appendChild(e);$("rev").appendChild(c)})}
+function viol(){if(!U||done||$("s2").classList.contains("hide"))return;
+ if(!warned){warned=true;$("ov").style.display="flex"}else{alert("Pelanggaran kedua terdeteksi. Ujian diakhiri otomatis.");finish()}}
+let last=0;const trig=()=>{const n=Date.now();if(n-last<1500)return;last=n;viol()};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)trig()});
+window.addEventListener("blur",trig);
+$("okw").onclick=()=>{$("ov").style.display="none";last=Date.now()};
+["copy","cut","paste","contextmenu","selectstart"].forEach(e=>document.addEventListener(e,x=>{if(!$("s2").classList.contains("hide"))x.preventDefault()}));
+</script></body></html>
